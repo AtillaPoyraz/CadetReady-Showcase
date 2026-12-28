@@ -1,6 +1,8 @@
 <div align="center">
 
-# ✈️ CadetReady
+<img src="assets/cadetready-app-icon.png" alt="CadetReady official app icon" width="180" />
+
+# CadetReady
 
 ### A structured preparation companion for aspiring cadet pilots
 
