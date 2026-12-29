@@ -1,12 +1,14 @@
 <div align="center">
 
-<img src="assets/cadetready-app-icon.png" alt="CadetReady official app icon" width="180" />
+<img src="assets/cadetready-app-icon.png" alt="CadetReady uygulama logosu" width="180" />
 
 # CadetReady
 
 ### Cadet pilot adayları için hazırlık uygulaması
 
 [![App Store](https://img.shields.io/badge/App%20Store-%C4%B0ndir-0A66C2?style=for-the-badge&logo=apple&logoColor=white)](https://apps.apple.com/tr/app/cadetready/id6775958771)
+![Platform](https://img.shields.io/badge/Platform-iPhone-152238?style=for-the-badge&logo=apple&logoColor=white)
+![Durum](https://img.shields.io/badge/Durum-Yay%C4%B1nda-16845B?style=for-the-badge)
 
 [English](README.md) · [Türkçe](README.tr.md) · [Gizlilik politikası](https://github.com/AtillaPoyraz/cadet-ready-legal/blob/main/privacy-policy.html)
 
@@ -26,6 +28,23 @@ CadetReady, cadet pilot alım süreçlerine hazırlanan adayların dil pratiğin
 
 ## Teknik yaklaşım
 
+Aşağıdaki işlevsel mimari, uygulamanın genel bileşenlerini gösterir; kaynak kod veya dağıtım altyapısı diyagramı değildir.
+
+```mermaid
+flowchart TD
+    A["iPhone uygulaması"] --> B["Hazırlık modülleri"]
+    A --> C["Başvuru takibi"]
+    B --> D["Ses kaydı ve transkripsiyon"]
+    B --> E["Bilişsel egzersizler"]
+    B <--> F["Supabase soru içeriği"]
+    D --> G["Yapay zekâ analiz hizmeti"]
+    B --> G
+    G --> H["Puanlar ve gelişime yönelik geri bildirim"]
+    C --> I["Yerel hazırlık verileri"]
+    E --> I
+    A --> J["Apple uygulama içi satın alma"]
+```
+
 | Bileşen | İşlev |
 | --- | --- |
 | iOS uygulaması | Hazırlık modülleri ve ilerleme takibi |
@@ -34,6 +53,15 @@ CadetReady, cadet pilot alım süreçlerine hazırlanan adayların dil pratiğin
 | Yapay zekâ analizi | Yanıtlara yönelik çalışma geri bildirimi |
 | Yerel veri depolama | Hazırlık geçmişi, tercihler ve egzersiz sonuçları |
 | Apple satın alma altyapısı | İsteğe bağlı Pro özellikleri |
+
+## Ürün tasarım kararları
+
+- **Öğrenme odaklı geri bildirim:** Analizler hazırlığa destek olur; işe alım veya uçuşa uygunluk kararı vermez.
+- **Modüler hazırlık:** Dil, mülakat, bilişsel egzersiz ve planlama tek uygulama içinde ayrı etkinliklerdir.
+- **Uzaktan içerik:** Soru koleksiyonları her içerik değişikliğinde yeni App Store sürümü gerektirmeden güncellenebilir.
+- **Gizlilik farkındalığı:** Ses tanıma, yapay zekâ analizi ve hizmet sağlayıcıları yayımlanan gizlilik politikasında açıklanır.
+
+## Yayın durumu
 
 CadetReady, [App Store'da](https://apps.apple.com/tr/app/cadetready/id6775958771) ücretsiz indirilebilir ve uygulama içi satın almalar sunar. Resmî bir havayolu değerlendirmesi, havacılık yeterlilik belgesi veya işe alım garantisi değildir.
 
