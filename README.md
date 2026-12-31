@@ -10,71 +10,125 @@
 ![Platform](https://img.shields.io/badge/Platform-iPhone-152238?style=for-the-badge&logo=apple&logoColor=white)
 ![Status](https://img.shields.io/badge/Status-Released-16845B?style=for-the-badge)
 
-[English](README.md) · [Türkçe](README.tr.md) · [Privacy policy](https://github.com/AtillaPoyraz/cadet-ready-legal/blob/main/privacy-policy.html)
+[English](README.md) · [Türkçe](README.tr.md) · [Development log](DEVLOG.md) · [Privacy policy](https://github.com/AtillaPoyraz/cadet-ready-legal/blob/main/privacy-policy.html)
 
 </div>
 
 ## Product overview
 
-CadetReady is an independently developed iPhone application for candidates preparing for cadet pilot selection. It combines language practice, interview preparation, cognitive exercises and application organization into one product.
+CadetReady is an independently developed native iPhone application for aspiring cadet pilots. It brings English speaking practice, interview rehearsal, cognitive skill exercises, aviation technical learning and application planning into a structured preparation experience.
 
-The project grew out of my own experience preparing for a career in aviation. My goal was to turn a fragmented preparation routine into a more structured and sustainable learning experience.
+The project originated in my own aviation career preparation. Rather than presenting a collection of unrelated tests, CadetReady connects a candidate's airline target, daily preparation goals, practice history and application milestones.
 
-## Core capabilities
+> CadetReady is available on the App Store. This showcase also documents features in the current development build (31 December 2026); those features are not necessarily available in the store version yet.
 
-| Area | Experience |
+## Preparation experience
+
+| Module | What candidates can do |
 | --- | --- |
-| Speaking practice | Record a response, generate a transcript and receive AI-assisted formative feedback. |
-| Interview practice | Rehearse aviation interview topics, including Crew Resource Management (CRM), motivation and teamwork. |
-| Cognitive exercises | Practice memory, attention, reaction, spatial tracking and mental processing through short exercises. |
-| Personalized preparation | Explore question collections relevant to a target airline and organize practice around goals. |
-| Application management | Keep track of preparation steps and document checklists. |
+| Speaking | Record spoken English answers, review transcription and receive AI-assisted practice feedback and improvement suggestions. |
+| Interview | Rehearse motivation, teamwork and Crew Resource Management (CRM) topics from an airline-oriented question collection; review previous attempts. |
+| Technical learning | Study aviation concepts, check understanding with quizzes, draft explanations and practice describing a concept aloud in English. |
+| Cognitive training | Practice five interactive skill exercises and track personal attempts over time. |
+| Daily preparation | Set a target airline and practice preference, complete daily missions and optionally enable reminders. |
+| Application | Follow preparation stages, organize document checklists and review progress. |
 
-## Engineering overview
+## Development spotlight — Psychometric Preparation Center
 
-CadetReady brings together device capabilities, remote content and a feedback workflow. The following is a **high-level functional architecture**, not a source-code or infrastructure diagram.
+The current development build introduces an educational guide library inside the cognitive training area. Five preparation routes cover Turkish Airlines, Pegasus, SunExpress, AJet and general preparation. The library supports search and filtering, prioritizes the selected airline target and connects relevant topics to existing exercises.
+
+| Interactive exercise | Skill practiced |
+| --- | --- |
+| Cube Tracking | Mentally follow spatial rotations and marker movement. |
+| Memory Grid | Remember and recall positions in a visual grid. |
+| Mental Arithmetic | Practice mental calculation through short exercises. |
+| Reaction Test | Respond to timed visual signals. |
+| Attention Grid | Search for and identify target items in a grid. |
+
+Each module can include explanations, practice strategies, common mistakes, short drills and personal progress indicators. Three additional guide topics cover multitasking, personality and simulator preparation as **educational material**, not interactive assessments. The five existing exercise engines and their saved results are preserved.
+
+Guides and Cube Tracking are free in the current development design; the other four exercises use the existing Pro access flow. Guides point candidates toward official career information instead of claiming to reproduce real airline examinations.
+
+## Engineering architecture
+
+The following is a high-level view of the actual native application structure. It deliberately excludes private source code, question content, endpoints and credentials.
 
 ```mermaid
 flowchart TD
-    A["iPhone app"] --> B["Practice modules"]
-    A --> C["Application tracking"]
-    B --> D["Audio recording and transcription"]
-    B --> E["Cognitive exercises"]
-    B <--> F["Supabase question content"]
-    D --> G["AI analysis service"]
-    B --> G
-    G --> H["Scores and formative feedback"]
-    C --> I["Local preparation data"]
-    E --> I
-    A --> J["Apple in-app purchases"]
+    A["SwiftUI · onboarding and main navigation"] --> B["Dashboard and daily missions"]
+    A --> C["Speaking and interview"]
+    A --> D["Skills and psychometric guides"]
+    A --> E["Technical learning"]
+    A --> F["Application and profile"]
+    C --> G["AVFoundation / Apple Speech"]
+    G --> H["Transcription"]
+    H --> I["AI consent and analysis service"]
+    I --> J["Validated practice feedback"]
+    C <--> K["Supabase question content"]
+    K --> L["Local question cache"]
+    D --> M["Independent exercise engines"]
+    B --> N["SwiftData · local progress"]
+    J --> N
+    M --> N
+    F --> N
+    E --> O["Local technical-learning progress"]
+    A --> P["StoreKit · optional Pro access"]
+    B --> Q["UserNotifications · optional reminders"]
 ```
 
-| Component | Purpose |
+| Engineering layer | Implementation |
 | --- | --- |
-| iOS application | Mobile practice experience, progress and preparation modules |
-| Speech recognition | Converts speaking responses to text for analysis |
-| Supabase | Remote question-bank delivery and backend functions |
-| AI analysis | Provides feedback and suggested improvements for practice answers |
-| Local storage | Supports preparation history, preferences and exercise progress |
-| Apple purchase flow | Supports optional Pro features |
+| Native interface | Swift and SwiftUI; four main product areas with dedicated training routes. |
+| Persistence | SwiftData models for user profile, daily missions, speaking/interview attempts, skills results, document checklist and process steps; local preferences and technical quiz progress. |
+| Question content | Supabase-backed question delivery, a local cache and cancellation-aware fetches. |
+| Speaking pipeline | AVFoundation recording, Apple Speech transcription, consent-controlled AI analysis, typed responses and response validation. |
+| Cognitive engines | Separate exercise state and scoring logic for attention, memory, arithmetic, reaction and spatial tracking. |
+| Product access | StoreKit purchase and restoration flows, entitlement checks and free-usage allowance management. |
+| Reminders | Optional local notifications supporting a consistent study routine. |
 
-## Product design decisions
+### Data and feedback workflow
 
-- **Learning-oriented feedback:** analyses are intended to support practice, not to make hiring or flight-readiness decisions.
-- **Modular preparation:** language practice, interview rehearsal, cognitive exercises and planning are separate activities within the same product.
-- **Remote content:** question collections can be updated without requiring a new App Store binary for every content change.
-- **Privacy awareness:** the application explains its use of speech recognition, AI analysis and service providers in its published privacy policy.
+```mermaid
+flowchart LR
+    A["Practice question"] --> B["Record and transcribe"]
+    B --> C["Review / consent"]
+    C --> D["AI-assisted analysis"]
+    D --> E["Validate response"]
+    E --> F["Feedback and improvement"]
+    F --> G["Local attempt history"]
+    G --> A
+```
 
-## Availability
+The feedback workflow is intended for formative study, not selection decisions or professional aviation assessment. AI can make mistakes, including on technical topics; learners should verify important information against authoritative references.
 
-CadetReady is available for iPhone on the [App Store](https://apps.apple.com/tr/app/cadetready/id6775958771). It is free to download and offers optional in-app purchases.
+## Engineering quality and product decisions
 
-CadetReady is an independent preparation tool. It is not an official airline assessment, aviation qualification or guarantee of selection.
+- **Modular implementation:** Separate learning content, native views, persistence, remote services and exercise engines.
+- **Preserve existing progress:** The psychometric guide library is separate from persisted exercise records; the new guide experience does not require a new scoring schema.
+- **Resilient question delivery:** Cache available question collections and avoid applying stale responses when the selected target changes.
+- **Privacy and consent:** The application presents consent before AI analysis and links to its published privacy policy. No private implementation details are distributed here.
+- **Verification:** The development source contains independent checks for analysis response validation, free-usage renewal behavior and psychometric guide coverage/access rules. These are documented checks, not a claim of continuous integration or complete device test coverage.
+
+## Current direction
+
+- **Available:** iPhone application distributed through the App Store.
+- **Current development:** Psychometric Preparation Center, searchable educational guides and links to existing exercises.
+- **Planned:** An original interactive multitasking exercise, with its own results and validation. It is not implemented in the current documented sprint.
+
+## Technology stack
+
+![Swift](https://img.shields.io/badge/Swift-F05138?style=flat-square&logo=swift&logoColor=white) ![SwiftUI](https://img.shields.io/badge/SwiftUI-007AFF?style=flat-square&logo=swift&logoColor=white) ![SwiftData](https://img.shields.io/badge/SwiftData-147EFB?style=flat-square&logo=apple&logoColor=white) ![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white) ![StoreKit](https://img.shields.io/badge/StoreKit-152238?style=flat-square&logo=apple&logoColor=white) ![Apple Speech](https://img.shields.io/badge/Apple%20Speech-152238?style=flat-square&logo=apple&logoColor=white)
+
+## Availability and limitations
+
+CadetReady is available for iPhone on the [App Store](https://apps.apple.com/tr/app/cadetready/id6775958771). It is free to download with optional in-app purchases.
+
+CadetReady is independent of airlines and assessment providers. Its exercises and guides are not official or replicated selection tests, do not establish flight readiness and do not guarantee recruitment success. Candidates should prioritize current official recruitment information and their own invitations.
 
 ## About this repository
 
-This repository is a public product and engineering showcase. It does not distribute the application's source code, proprietary question bank, backend configuration or internal credentials.
+This public showcase documents the product and its engineering approach. Application source code, proprietary question content and private backend configuration remain in separate private development resources.
 
-Developed by [Atilla Poyraz](https://github.com/AtillaPoyraz) — Computer Engineer, software developer and MSc student.
+Developed by [Atilla Poyraz](https://github.com/AtillaPoyraz) — Computer Engineer, independent software developer and MSc student.
 
 [LinkedIn](https://linkedin.com/in/atilla-poyraz-864406145/) · [App Store](https://apps.apple.com/tr/app/cadetready/id6775958771) · [Privacy policy](https://github.com/AtillaPoyraz/cadet-ready-legal/blob/main/privacy-policy.html)
