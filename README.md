@@ -29,25 +29,37 @@ The project originated in my own aviation career preparation. Rather than presen
 | Speaking | Record spoken English answers, review transcription and receive AI-assisted practice feedback and improvement suggestions. |
 | Interview | Rehearse motivation, teamwork and Crew Resource Management (CRM) topics from an airline-oriented question collection; review previous attempts. |
 | Technical learning | Study aviation concepts, check understanding with quizzes, draft explanations and practice describing a concept aloud in English. |
-| Cognitive training | Practice five interactive skill exercises and track personal attempts over time. |
+| Cognitive training | Practice 14 interactive exercises in the development build and track personal attempts over time. |
 | Daily preparation | Set a target airline and practice preference, complete daily missions and optionally enable reminders. |
 | Application | Follow preparation stages, organize document checklists and review progress. |
 
 ## Development spotlight — Psychometric Preparation Center
 
-The current development build introduces an educational guide library inside the cognitive training area. Five preparation routes cover Turkish Airlines, Pegasus, SunExpress, AJet and general preparation. The library supports search and filtering, prioritizes the selected airline target and connects relevant topics to existing exercises.
+The latest feature-development snapshot (31 December 2026) brings the center to **14 interactive exercises**, with separate guides for Turkish Airlines, Pegasus, SunExpress, AJet and general preparation. The exercises are original learning tools, not replicas of airline selection tests.
 
-| Interactive exercise | Skill practiced |
+| Training area | Interactive exercises |
 | --- | --- |
-| Cube Tracking | Mentally follow spatial rotations and marker movement. |
-| Memory Grid | Remember and recall positions in a visual grid. |
-| Mental Arithmetic | Practice mental calculation through short exercises. |
-| Reaction Test | Respond to timed visual signals. |
-| Attention Grid | Search for and identify target items in a grid. |
+| Core (5) | Cube Tracking, Memory Grid, Mental Arithmetic, Reaction Test, Attention Grid |
+| Divided attention (1) | Multitasking |
+| Spatial awareness (4) | 3D Mental Rotation, Spatial Orientation, Instrument Interpretation, Heading Calculation |
+| Memory (4) | Number Memory, Auditory Memory, N-Back, Sequence Memory |
 
-Each module can include explanations, practice strategies, common mistakes, short drills and personal progress indicators. Three additional guide topics cover multitasking, personality and simulator preparation as **educational material**, not interactive assessments. The five existing exercise engines and their saved results are preserved.
+**3D mental rotation:** interpret and mentally rotate three-dimensional cube arrangements. The visual presentation was refined for readability on iPhone during development.
 
-Guides and Cube Tracking are free in the current development design; the other four exercises use the existing Pro access flow. Guides point candidates toward official career information instead of claiming to reproduce real airline examinations.
+**Auditory memory:** hear English numbers and letters through on-device speech synthesis before entering the sequence; no microphone or external speech API is needed for this exercise.
+
+Independent exercise engines separate generation, rules and scoring from the SwiftUI presentation. Saved attempts support personal review; scores are not official aviation aptitude scores. Guides and Cube Tracking are free in the development design; other exercises use the existing Pro access flow.
+
+## Expanded aviation preparation
+
+| Module | Development content |
+| --- | --- |
+| CRM Training | 60 original scenarios across 6 competencies; practice and balanced simulations with feedback. |
+| AI-assisted Board Interview | 18 bilingual base prompts across motivation, CRM and technical topics; adaptive follow-up questions and structured practice feedback. |
+| Aviation English | 72 vocabulary terms, 24 listening items and 18 speaking exercises across 6 categories. |
+| Technical Center | 36 lessons and 144 quiz questions across 7 categories; targeted sessions, incorrect-answer review and progress. |
+
+Content counts reflect catalog definitions and test assertions in the private development snapshot, not the current App Store version. Practice and feedback are educational, not professional proficiency certification.
 
 ## Engineering architecture
 
@@ -82,7 +94,7 @@ flowchart TD
 | Persistence | SwiftData models for user profile, daily missions, speaking/interview attempts, skills results, document checklist and process steps; local preferences and technical quiz progress. |
 | Question content | Supabase-backed question delivery, a local cache and cancellation-aware fetches. |
 | Speaking pipeline | AVFoundation recording, Apple Speech transcription, consent-controlled AI analysis, typed responses and response validation. |
-| Cognitive engines | Separate exercise state and scoring logic for attention, memory, arithmetic, reaction and spatial tracking. |
+| Cognitive engines | Separate exercise state and scoring for attention, memory, arithmetic, reaction, multitasking and spatial awareness. |
 | Product access | StoreKit purchase and restoration flows, entitlement checks and free-usage allowance management. |
 | Reminders | Optional local notifications supporting a consistent study routine. |
 
@@ -112,8 +124,8 @@ The feedback workflow is intended for formative study, not selection decisions o
 ## Current direction
 
 - **Available:** iPhone application distributed through the App Store.
-- **Current development:** Psychometric Preparation Center, searchable educational guides and links to existing exercises.
-- **Planned:** An original interactive multitasking exercise, with its own results and validation. It is not implemented in the current documented sprint.
+- **Feature-development branches:** 14-exercise Psychometric Center, CRM, board interview, Aviation English and Technical Center.
+- **Next:** Integrated-build validation, device regression, audio and accessibility checks, and release preparation.
 
 ## Technology stack
 

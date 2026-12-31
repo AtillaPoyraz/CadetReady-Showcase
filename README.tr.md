@@ -29,25 +29,37 @@ Proje kendi havacılık kariyeri hazırlık sürecimden doğdu. Amaç birbirinde
 | Konuşma | İngilizce sesli yanıt kaydetme, transkripsiyonu inceleme, yapay zekâ destekli çalışma geri bildirimi ve gelişim önerileri alma. |
 | Mülakat | Motivasyon, ekip çalışması ve Crew Resource Management (CRM — Ekip Kaynak Yönetimi) konularında hedef havayoluna yönelik soru koleksiyonlarıyla pratik yapma ve geçmiş denemeleri inceleme. |
 | Teknik öğrenme | Havacılık kavramlarını çalışma, bilgi testleriyle pekiştirme, açıklama hazırlama ve İngilizce sesli anlatım pratiği. |
-| Bilişsel antrenman | Beş etkileşimli beceri egzersiziyle pratik yapma ve kişisel denemeleri takip etme. |
+| Bilişsel antrenman | Geliştirme sürümünde 14 etkileşimli egzersizle pratik yapma ve kişisel denemeleri takip etme. |
 | Günlük hazırlık | Hedef havayolu ve çalışma tercihi seçme, günlük görevleri tamamlama, isteğe bağlı hatırlatıcılar. |
 | Başvuru | Hazırlık aşamalarını, belge kontrol listelerini ve ilerlemeyi takip etme. |
 
 ## Geliştirme odağı — Psikoteknik Hazırlık Merkezi
 
-Güncel geliştirme sürümünde bilişsel antrenman alanına eğitsel bir rehber kütüphanesi eklendi. THY, Pegasus, SunExpress, AJet ve genel hazırlık olmak üzere beş hazırlık rotası bulunuyor. Arama ve filtreleme destekleniyor; seçilen hedef havayolu öncelik kazanıyor ve ilgili konulardan mevcut egzersizlere geçilebiliyor.
+31 Aralık 2026 tarihli güncel geliştirme dalında merkez **14 etkileşimli egzersize** ulaştı. THY, Pegasus, SunExpress, AJet ve genel hazırlık için ayrı eğitsel rehberler bulunuyor. Bunlar özgün alıştırmalardır; havayolu seçme sınavlarının kopyası değildir.
 
-| Etkileşimli egzersiz | Çalışılan beceri |
+| Antrenman alanı | Etkileşimli egzersizler |
 | --- | --- |
-| Cube Tracking | Uzamsal dönüşleri ve işaretin hareketini zihinsel olarak takip etme. |
-| Memory Grid | Görsel ızgaradaki konumları hatırlama ve yeniden bulma. |
-| Mental Arithmetic | Kısa egzersizlerle zihinden matematik pratiği. |
-| Reaction Test | Zamanlı görsel uyaranlara tepki verme. |
-| Attention Grid | Izgarada hedef öğeleri arama ve belirleme. |
+| Temel (5) | Cube Tracking, Memory Grid, Mental Arithmetic, Reaction Test, Attention Grid |
+| Bölünmüş dikkat (1) | Multitasking (Çoklu Görev) |
+| Uzamsal algı (4) | 3B Mental Rotation, Spatial Orientation, Instrument Interpretation, Heading Calculation |
+| Hafıza (4) | Number Memory, Auditory Memory, N-Back, Sequence Memory |
 
-Rehber konuları açıklamalar, çalışma stratejileri, sık yapılan hatalar, mini çalışmalar ve kişisel ilerleme ölçütleri içerebilir. Çoklu görev, kişilik ve simülatör hazırlığına ilişkin üç ek konu **eğitsel içeriktir**; etkileşimli değerlendirme değildir. Mevcut beş egzersiz motoru ve kaydedilmiş sonuçlar korunmaktadır.
+**3B zihinsel döndürme:** üç boyutlu küp dizilimlerini inceleme ve zihinde döndürme. Geliştirme sürecinde iPhone ekranındaki okunabilirliği iyileştirildi.
 
-Güncel geliştirme tasarımında rehberler ve Cube Tracking ücretsizdir; diğer dört egzersiz mevcut Pro erişim sistemiyle çalışır. Rehberler gerçek havayolu sınavlarını taklit ettiğini iddia etmeden adayları resmî kariyer bilgilerine yönlendirir.
+**İşitsel hafıza:** sayı ve harfler cihaz üzerinde İngilizce seslendirilir, aday duyduğu diziyi girer. Bu egzersiz için mikrofon veya harici konuşma API'si gerekmez.
+
+Bağımsız egzersiz motorları soru üretimini, kuralları ve puanlamayı SwiftUI sunumundan ayırır. Kayıtlı denemeler kişisel gelişim takibi sağlar; skorlar resmî havacılık yetenek puanı değildir. Geliştirme tasarımında rehberler ve Cube Tracking ücretsiz, diğer egzersizler mevcut Pro erişim sistemine bağlıdır.
+
+## Genişletilmiş havacılık hazırlığı
+
+| Modül | Geliştirme sürümündeki içerik |
+| --- | --- |
+| CRM Eğitimi | 6 yetkinlikte 60 özgün senaryo; geri bildirimli pratik ve dengeli simülasyonlar. |
+| Yapay zekâ destekli Kurul Mülakatı | Motivasyon, CRM ve teknik konularda 18 iki dilli temel soru; uyarlanan takip soruları ve yapılandırılmış çalışma geri bildirimi. |
+| Aviation English | 6 kategoride 72 kelime, 24 dinleme ve 18 konuşma alıştırması. |
+| Teknik Merkez | 7 kategoride 36 ders ve 144 test sorusu; hedefli testler, yanlışların tekrarı ve ilerleme. |
+
+İçerik sayıları özel geliştirme dalındaki katalog tanımları ve test koşullarına dayanır; mevcut App Store sürümünün kapsamı değildir. Pratik ve geri bildirim eğitim amaçlıdır; profesyonel yeterlilik belgesi yerine geçmez.
 
 ## Mühendislik mimarisi
 
@@ -82,7 +94,7 @@ flowchart TD
 | Veri kalıcılığı | Kullanıcı profili, günlük görevler, konuşma/mülakat denemeleri, beceri sonuçları, belge listeleri ve süreç adımları için SwiftData; yerel tercihler ve teknik test ilerlemesi. |
 | Soru içeriği | Supabase üzerinden soru teslimi, yerel önbellek ve iptal edilebilir veri istekleri. |
 | Konuşma iş akışı | AVFoundation ses kaydı, Apple Speech transkripsiyonu, kullanıcı onaylı yapay zekâ analizi, tip kontrollü yanıtlar ve yanıt doğrulama. |
-| Bilişsel motorlar | Dikkat, hafıza, hesaplama, reaksiyon ve uzamsal takip için ayrı egzersiz durumları ve skor mantığı. |
+| Bilişsel motorlar | Dikkat, hafıza, hesaplama, reaksiyon, çoklu görev ve uzamsal algı için ayrı egzersiz durumları ve skor mantığı. |
 | Ürün erişimi | StoreKit satın alma, geri yükleme, üyelik kontrolü ve ücretsiz kullanım kotası yönetimi. |
 | Hatırlatıcılar | Düzenli çalışma alışkanlığını destekleyen isteğe bağlı yerel bildirimler. |
 
@@ -112,8 +124,8 @@ Geri bildirim iş akışı öğrenmeyi desteklemek için tasarlanmıştır; işe
 ## Güncel geliştirme yönü
 
 - **Yayında:** App Store üzerinden dağıtılan iPhone uygulaması.
-- **Geliştirme sürümü:** Psikoteknik Hazırlık Merkezi, aranabilir eğitsel rehberler ve mevcut egzersizlere bağlantılar.
-- **Planlanan:** Kendine ait sonuç modeli ve doğrulaması olan özgün, etkileşimli çoklu görev egzersizi. Belgelenen mevcut sprintte henüz uygulanmamıştır.
+- **Geliştirme dalları:** 14 egzersizli Psikoteknik Merkezi, CRM, kurul mülakatı, Aviation English ve Teknik Merkez.
+- **Sonraki adım:** Bütünleşik sürüm, cihaz regresyonu, ses ve erişilebilirlik kontrolleri; yayın hazırlığı.
 
 ## Teknoloji altyapısı
 
