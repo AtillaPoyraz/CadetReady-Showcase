@@ -41,6 +41,26 @@ CadetReady 2.0, genişletilmiş eğitim merkezlerini daha yapılandırılmış v
 
 Bunlar özel yayın adayı kaynaklarında yer alan özelliklerdir; yeni sürümün onaylandığı veya mağazada yayınlandığı anlamına gelmez. Pratik puanları kişisel öğrenme göstergeleridir, resmî havayolu seçme puanı değildir.
 
+## CadetReady 2.0 — Uygulama ekranları
+
+Gerçek uygulama ekranlarından hazırlanan Türkçe App Store tanıtım görselleri. Büyütmek için görsellere tıklayabilirsin. Bu görseller 2.0 geliştirme sürümünü gösterir; mağaza onayını veya yayını doğrulamaz.
+
+<p align="center">
+  <a href="assets/screenshots/01-Psikoteknik.jpg"><img src="assets/screenshots/01-Psikoteknik.jpg" alt="Psikoteknik Merkezi" width="155" /></a>
+  <a href="assets/screenshots/02-Mental-Rotation.jpg"><img src="assets/screenshots/02-Mental-Rotation.jpg" alt="3B Zihinsel Döndürme" width="155" /></a>
+  <a href="assets/screenshots/03-Multitasking.jpg"><img src="assets/screenshots/03-Multitasking.jpg" alt="Çoklu Görev" width="155" /></a>
+  <a href="assets/screenshots/04-Assessment-Day.jpg"><img src="assets/screenshots/04-Assessment-Day.jpg" alt="Assessment Day" width="155" /></a>
+  <a href="assets/screenshots/05-AI-Kurul.jpg"><img src="assets/screenshots/05-AI-Kurul.jpg" alt="AI Kurul Mülakatı" width="155" /></a>
+</p>
+
+<p align="center">
+  <a href="assets/screenshots/06-Teknik-Egitim.jpg"><img src="assets/screenshots/06-Teknik-Egitim.jpg" alt="Teknik Eğitim" width="155" /></a>
+  <a href="assets/screenshots/07-Aviation-English.jpg"><img src="assets/screenshots/07-Aviation-English.jpg" alt="Aviation English" width="155" /></a>
+  <a href="assets/screenshots/08-Calisma-Plani.jpg"><img src="assets/screenshots/08-Calisma-Plani.jpg" alt="Kişisel Çalışma Planı" width="155" /></a>
+  <a href="assets/screenshots/09-Hazirlik-Analizi.jpg"><img src="assets/screenshots/09-Hazirlik-Analizi.jpg" alt="Hazırlık Analizi" width="155" /></a>
+  <a href="assets/screenshots/10-Basvuru.jpg"><img src="assets/screenshots/10-Basvuru.jpg" alt="Başvuru Takibi" width="155" /></a>
+</p>
+
 ## Hazırlık deneyimi
 
 | Modül | Adayın yapabilecekleri |

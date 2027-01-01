@@ -41,6 +41,26 @@ CadetReady 2.0 brings the expanded training centers into a more structured, pers
 
 These are features in the private release-candidate source, not a claim that the new version is approved or live. Practice scores are personal learning indicators, not standardized airline selection scores.
 
+## CadetReady 2.0 — App screenshots
+
+Store preview artwork based on real app screens (Turkish interface). Select any image to enlarge. These visuals illustrate the 2.0 development build; they do not establish App Store approval or release.
+
+<p align="center">
+  <a href="assets/screenshots/01-Psikoteknik.jpg"><img src="assets/screenshots/01-Psikoteknik.jpg" alt="Psychometric Center" width="155" /></a>
+  <a href="assets/screenshots/02-Mental-Rotation.jpg"><img src="assets/screenshots/02-Mental-Rotation.jpg" alt="3D Mental Rotation" width="155" /></a>
+  <a href="assets/screenshots/03-Multitasking.jpg"><img src="assets/screenshots/03-Multitasking.jpg" alt="Multitasking" width="155" /></a>
+  <a href="assets/screenshots/04-Assessment-Day.jpg"><img src="assets/screenshots/04-Assessment-Day.jpg" alt="Assessment Day" width="155" /></a>
+  <a href="assets/screenshots/05-AI-Kurul.jpg"><img src="assets/screenshots/05-AI-Kurul.jpg" alt="AI Board Interview" width="155" /></a>
+</p>
+
+<p align="center">
+  <a href="assets/screenshots/06-Teknik-Egitim.jpg"><img src="assets/screenshots/06-Teknik-Egitim.jpg" alt="Technical Education" width="155" /></a>
+  <a href="assets/screenshots/07-Aviation-English.jpg"><img src="assets/screenshots/07-Aviation-English.jpg" alt="Aviation English" width="155" /></a>
+  <a href="assets/screenshots/08-Calisma-Plani.jpg"><img src="assets/screenshots/08-Calisma-Plani.jpg" alt="Personal Study Plan" width="155" /></a>
+  <a href="assets/screenshots/09-Hazirlik-Analizi.jpg"><img src="assets/screenshots/09-Hazirlik-Analizi.jpg" alt="Readiness Analysis" width="155" /></a>
+  <a href="assets/screenshots/10-Basvuru.jpg"><img src="assets/screenshots/10-Basvuru.jpg" alt="Application Tracking" width="155" /></a>
+</p>
+
 ## Preparation experience
 
 | Module | What candidates can do |
