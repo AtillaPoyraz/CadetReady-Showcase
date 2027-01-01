@@ -2,6 +2,22 @@
 
 [Project overview](README.md) · [Türkçe](DEVLOG.tr.md)
 
+## 1 January 2027 — CadetReady 2.0 release candidate
+
+The release branch brings together the expanded training catalog and the latest personalization, analytics, assessment and membership work.
+
+- Readiness Engine: six observed practice domains with coverage-aware scores and recommendations.
+- Personal Study Plan: configurable 7/14/30-day study targets, optional exam date and archived plan history.
+- Performance Analytics: Swift Charts, 7/30-day windows and like-for-like comparisons.
+- Assessment Day: seven practice stages, resumable local sessions and completed reports.
+- Sprint 4A–4B: streamlined training navigation, expanded AI feedback wording, and local adaptive recommendations across nine eligible exercises.
+- Sprint 4C: clearer free/Pro paths, localized StoreKit product display and membership management.
+- Sprint 4D: release preparation, client-side AI consent guardrails, release checklist and a runner defining 19 standalone check invocations plus unsigned Debug/Release builds.
+
+**Verification:** The private 2.0 release branch, pull-request descriptions, source tree and release checklist were reviewed. The branch is a release candidate; the standalone Swift checks, Xcode builds and manual release gates are not independently executed in this documentation update. App Store approval or rollout has not been verified.
+
+**Next:** Validate upgrade without data loss, device accessibility and audio, sandbox purchase/restore, deployed backend privacy/security, and final archive/release status.
+
 ## 31 December 2026 — Expanded psychometric and aviation training
 
 The private feature branches now contain a 14-exercise psychometric center, expanding the five original engines with multitasking, four spatial exercises and four memory exercises. 3D Mental Rotation was refined for phone readability; Auditory Memory uses on-device English speech synthesis.

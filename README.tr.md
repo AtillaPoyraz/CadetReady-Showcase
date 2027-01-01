@@ -20,7 +20,26 @@ CadetReady, cadet pilot adayları için bağımsız olarak geliştirdiğim yerel
 
 Proje kendi havacılık kariyeri hazırlık sürecimden doğdu. Amaç birbirinden kopuk testler sunmak yerine adayın hedef havayolunu, günlük çalışma hedeflerini, deneme geçmişini ve başvuru adımlarını birbirine bağlamaktır.
 
-> CadetReady App Store'da yayındadır. Bu showcase, güncel geliştirme sürümünü (31 Aralık 2026) de belgeler; anlatılan yeni özelliklerin tümü henüz mağaza sürümünde bulunmayabilir.
+> CadetReady App Store'da yayındadır. Bu vitrin, 1 Ocak 2027 tarihli 2.0 yayın adayını da belgeler; yeni özelliklerin mağazada erişilebilir olduğu henüz doğrulanmamıştır.
+
+## Büyük Güncelleme — CadetReady 2.0
+
+**Yayın adayı · 1 Ocak 2027**
+
+CadetReady 2.0, genişletilmiş eğitim merkezlerini daha yapılandırılmış ve kişiselleştirilmiş bir hazırlık deneyiminde birleştiriyor. Aday tek tek egzersizlerin ötesinde çalışma kapsamını inceleyebilir, bir sonraki çalışma alanını belirleyebilir ve ilerlemesini yerel olarak takip edebilir.
+
+| Yeni deneyim | Katkısı |
+| --- | --- |
+| Cadet Readiness | Altı çalışma alanı: psikoteknik, kurul mülakatı, CRM, Aviation English, teknik bilgi ve konuşma. Ölçülmemiş alanları gerçek sıfır puandan ayırır; kapsamı gösterir. |
+| Kişisel Çalışma Planı | 7, 14 veya 30 günlük programlar, isteğe bağlı sınav tarihi, günlük 10–90 dakikalık hedefler ve performansa dayalı öncelikler. Tamamlama elle işaretlenir; planlanan süre ölçülmüş kullanım süresi değildir. |
+| Performans Analizi | Swift Charts ile 7/30 günlük geçmiş, karşılaştırılabilir kişisel rekorlar ve ilerleme; farklı koşullardaki sonuçlar yanıltıcı biçimde birleştirilmez. |
+| Assessment Day | Duraklatma/devam etme ve tamamlanan oturum raporuyla yedi aşamalı kişisel değerlendirme pratiği. |
+| Adaptive Training | Doğrulama kapsamına alınmış dokuz eğitim tipi egzersiz için yerel öneriler; karşılaştırılabilir sonuçlara dayalı temkinli ilerleme ve ücretsiz Cube Tracking alternatifi. |
+| Ücretsiz ve Pro deneyimi | Dört eğitim merkezi, daha anlaşılır ücretsiz çalışma ve analiz hakları, yerelleştirilmiş StoreKit fiyatları, ödeme dönemi bilgisi ve satın alma geri yükleme. |
+
+**Yayın mühendisliği:** 2.0 yayın adayı, yapay zekâ isteği öncesinde ve yanıtın kabulünden önce istemci tarafında açık onay kontrolleri içeriyor. Doğrulama çalıştırıcısı 19 bağımsız kontrol çağrısı ve imzasız Debug/Release derlemeleri tanımlıyor. Mevcut kimlikler, veri şeması ve satın alma yapılandırması tasarım gereği korunuyor; güncelleme davranışı ve gerçek StoreKit/backend kontrolleri hâlâ doğrulama gerektiriyor.
+
+Bunlar özel yayın adayı kaynaklarında yer alan özelliklerdir; yeni sürümün onaylandığı veya mağazada yayınlandığı anlamına gelmez. Pratik puanları kişisel öğrenme göstergeleridir, resmî havayolu seçme puanı değildir.
 
 ## Hazırlık deneyimi
 
@@ -86,6 +105,8 @@ flowchart TD
     E --> O["Yerel teknik öğrenme ilerlemesi"]
     A --> P["StoreKit · isteğe bağlı Pro erişim"]
     B --> Q["UserNotifications · hatırlatıcılar"]
+    N --> R["Yerel hazırlık ve performans analizi"]
+    R --> S["Kişisel plan ve adaptif öneri"]
 ```
 
 | Mühendislik katmanı | Uygulama yaklaşımı |
@@ -124,8 +145,8 @@ Geri bildirim iş akışı öğrenmeyi desteklemek için tasarlanmıştır; işe
 ## Güncel geliştirme yönü
 
 - **Yayında:** App Store üzerinden dağıtılan iPhone uygulaması.
-- **Geliştirme dalları:** 14 egzersizli Psikoteknik Merkezi, CRM, kurul mülakatı, Aviation English ve Teknik Merkez.
-- **Sonraki adım:** Bütünleşik sürüm, cihaz regresyonu, ses ve erişilebilirlik kontrolleri; yayın hazırlığı.
+- **2.0 yayın adayı:** Genişletilmiş eğitim merkezleri, kişiselleştirme, performans analizi, Assessment Day ve üyelik deneyimi.
+- **Sonraki adım:** Sürüm adayı kontrolleri, gerçek cihaz ve sandbox doğrulaması; mağaza onayı/yayını henüz doğrulanmadı.
 
 ## Teknoloji altyapısı
 

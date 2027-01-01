@@ -2,6 +2,22 @@
 
 [Proje tanıtımı](README.tr.md) · [English](DEVLOG.md)
 
+## 1 Ocak 2027 — CadetReady 2.0 yayın adayı
+
+Yayın dalı, genişletilmiş eğitim içeriğini yeni kişiselleştirme, analiz, değerlendirme ve üyelik çalışmalarıyla bir araya getiriyor.
+
+- Readiness Engine: kapsamı dikkate alan skorlar ve önerilerle altı çalışma alanı.
+- Kişisel Çalışma Planı: 7/14/30 günlük hedefler, isteğe bağlı sınav tarihi ve arşivlenen plan geçmişi.
+- Performans Analizi: Swift Charts, 7/30 günlük zaman pencereleri ve eş koşullardaki karşılaştırmalar.
+- Assessment Day: yedi pratik aşaması, devam edilebilir yerel oturum ve tamamlanmış raporlar.
+- Sprint 4A–4B: sadeleştirilmiş eğitim gezinmesi, genişletilmiş AI geri bildirim ifadesi ve dokuz uygun egzersiz için yerel uyarlanabilir öneriler.
+- Sprint 4C: daha anlaşılır ücretsiz/Pro yolları, yerelleştirilmiş StoreKit ürün gösterimi ve üyelik yönetimi.
+- Sprint 4D: yayın hazırlığı, istemci tarafında AI onay kontrolleri, yayın kontrol listesi ve 19 bağımsız kontrol çağrısı ile imzasız Debug/Release derlemelerini tanımlayan doğrulama çalıştırıcısı.
+
+**Doğrulama:** Özel 2.0 yayın dalı, pull request açıklamaları, kaynak dosya ağacı ve yayın kontrol listesi incelendi. Dal yayın adayıdır; bu dokümantasyon güncellemesinde bağımsız Swift kontrolleri, Xcode derlemeleri veya manuel yayın kontrolleri çalıştırılmadı. App Store onayı veya dağıtımı doğrulanmadı.
+
+**Sonraki adım:** Veri kaybı olmadan yükseltme, cihaz erişilebilirliği ve ses, sandbox satın alma/geri yükleme, kullanılan backend'in gizlilik/güvenliği ve son archive/yayın durumunu doğrulamak.
+
 ## 31 Aralık 2026 — Psikoteknik ve havacılık hazırlığının genişletilmesi
 
 Özel geliştirme dallarında beş özgün motora çoklu görev, dört uzamsal algı ve dört hafıza egzersizi eklenerek 14 egzersizli merkez oluşturuldu. 3B Mental Rotation telefon ekranında okunabilirlik için iyileştirildi; Auditory Memory cihaz üzerinde İngilizce seslendirme kullanıyor.

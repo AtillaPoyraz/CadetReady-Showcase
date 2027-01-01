@@ -20,7 +20,26 @@ CadetReady is an independently developed native iPhone application for aspiring 
 
 The project originated in my own aviation career preparation. Rather than presenting a collection of unrelated tests, CadetReady connects a candidate's airline target, daily preparation goals, practice history and application milestones.
 
-> CadetReady is available on the App Store. This showcase also documents features in the current development build (31 December 2026); those features are not necessarily available in the store version yet.
+> CadetReady is available on the App Store. This showcase also documents the 2.0 release candidate (1 January 2027); availability of the new features in the store version has not been verified.
+
+## Major Update — CadetReady 2.0
+
+**Release candidate · 1 January 2027**
+
+CadetReady 2.0 brings the expanded training centers into a more structured, personalized preparation experience. Beyond individual exercises, the candidate can review practice coverage, decide what to study next and track progress locally.
+
+| New experience | What it adds |
+| --- | --- |
+| Cadet Readiness | Six practice domains: psychometrics, board interview, CRM, Aviation English, technical knowledge and speaking. Separates unmeasured domains from actual zero scores and shows coverage. |
+| Personal Study Plan | 7-, 14- or 30-day plans, optional exam date, 10–90 minute daily goals and performance-informed priorities. Completion is manually tracked; planned time is not measured usage. |
+| Performance Analytics | Native Swift Charts with 7/30-day history, comparable personal records and progress; unlike results are not combined into misleading comparisons. |
+| Assessment Day | Seven-stage practice session with pause/resume and completed-session reporting. |
+| Adaptive Training | Local recommendations across nine eligible training-mode exercises; conservative progression based on comparable results, with free Cube Tracking fallback. |
+| Free and Pro experience | Four training centers, clearer free practice and allowance paths, localized StoreKit pricing, billing-period information and purchase restoration. |
+
+**Release engineering:** The 2.0 candidate includes explicit client-side consent checks before AI requests and before accepting responses. A standalone validation runner defines 19 check invocations plus unsigned Debug/Release builds. The release branch preserves existing identifiers, persistence schema and purchase configuration by design; upgrade behavior and real StoreKit/backend checks still require verification.
+
+These are features in the private release-candidate source, not a claim that the new version is approved or live. Practice scores are personal learning indicators, not standardized airline selection scores.
 
 ## Preparation experience
 
@@ -86,6 +105,8 @@ flowchart TD
     E --> O["Local technical-learning progress"]
     A --> P["StoreKit · optional Pro access"]
     B --> Q["UserNotifications · optional reminders"]
+    N --> R["Local readiness and performance analytics"]
+    R --> S["Personal plan and adaptive recommendation"]
 ```
 
 | Engineering layer | Implementation |
@@ -124,8 +145,8 @@ The feedback workflow is intended for formative study, not selection decisions o
 ## Current direction
 
 - **Available:** iPhone application distributed through the App Store.
-- **Feature-development branches:** 14-exercise Psychometric Center, CRM, board interview, Aviation English and Technical Center.
-- **Next:** Integrated-build validation, device regression, audio and accessibility checks, and release preparation.
+- **2.0 release candidate:** Expanded training centers, personalization, performance analytics, Assessment Day and membership experience.
+- **Next:** Release-candidate checks, device and sandbox validation; store approval/rollout not yet verified.
 
 ## Technology stack
 
